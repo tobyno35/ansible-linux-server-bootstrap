@@ -1,0 +1,8 @@
+---
+- name: Bootstrap Rocky Linux Server
+  hosts: all
+  become: true
+
+  roles:
+    - common
+

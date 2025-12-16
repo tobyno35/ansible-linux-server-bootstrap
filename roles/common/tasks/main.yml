@@ -1,0 +1,31 @@
+---
+- name: Update all packages
+  dnf:
+    name: "*"
+    state: latest
+
+- name: Install essential packages
+  dnf:
+    name:
+      - git
+      - curl
+      - vim
+      - htop
+      - python3-pip
+    state: present
+
+- name: Create devops user
+  user:
+    name: devops
+    groups: wheel
+    shell: /bin/bash
+    state: present
+    create_home: true
+
+- name: Allow wheel group sudo access
+  lineinfile:
+    path: /etc/sudoers
+    state: present
+    regexp: '^%wheel'
+    line: '%wheel ALL=(ALL) NOPASSWD: ALL'
+    validate: 'visudo -cf %s'
